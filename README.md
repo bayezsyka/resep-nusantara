@@ -1,68 +1,9 @@
 # Resep Nusantara
 
-Aplikasi web modern untuk menemukan resep masakan dan minuman khas Indonesia. Dibangun sebagai Progressive Web App (PWA), aplikasi ini dapat diinstal di perangkat Anda dan berfungsi penuh bahkan saat offline.
+A React frontend for browsing Indonesian food and drink recipes. The interface includes search and filters, ingredient lists, preparation steps, favorites, reviews, and forms for creating and editing recipes. The project uses Vite with a progressive web app plugin.
 
-## Memulai Proyek
+## Run locally
 
-Pastikan Anda sudah menginstal Node.js di sistem Anda (disarankan v18+).
+Install dependencies with `npm ci`. For local development, set `VITE_API_BASE_URL` in `.env.local` to point to a compatible recipe backend, then run `npm run dev`. This repository contains the frontend only; recipe data and server-backed actions require the API.
 
-### Buat Proyek React dengan Vite
-Buka terminal di lokasi folder yang Anda inginkan, lalu jalankan perintah ini untuk membuat proyek baru.
-
-```bash
-npm create vite@latest resep-nusantara -- --template react
-```
-lalu masuk ke direktory proyek
-
-```bash
-cd resep-nusantara
-```
-### Instalasi Semua Dependensi
-
-```bash
-npm install lucide-react
-
-npm install -D vite-plugin-pwa
-
-npm install tailwindcss @tailwindcss/vite
-```
-### Mulai Koding
-
-Setup awal selesai! Sekarang Anda bisa mulai membuat struktur folder (src/components, src/pages, src/data) dan mengisi file-file kode seperti HomePage.jsx, makanan.js, dan lainnya.
-
-### Mode Pengembangan
-
-```bash
-npm run dev
-```
-
-### Mode Produksi
-
-```bash
-npm run build
-```
-
-### Pengujian PWA di Mobile
-
-#### Bangun aplikasi dengan perintah npm run build
-
-#### install serve untuk menjalankan folder dist hasil build
-
-```bash
-npm install -g serve
-```
-
-#### jalankan server produksi
-
-```bash
-serve -s dist
-```
-Perhatikan alamat Network yang muncul di terminal (misal: http://192.168.1.10:3000).
-
-Akses dari HP Anda:
-
-Pastikan laptop dan HP Anda terhubung ke jaringan Wi-Fi yang sama.
-
-Buka browser Chrome di HP Anda dan ketikkan alamat Network tadi.
-
-Aplikasi akan terbuka, dan Anda akan melihat opsi untuk menginstalnya
+On case-sensitive file systems, the current source has imports that use `utils` instead of `Utils`. Match those imports to [`src/Utils/`](src/Utils/) in your local checkout before running the app. Run `npm run build` for a production bundle, then `npm run preview` to serve it locally.
